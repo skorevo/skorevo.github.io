@@ -1,0 +1,20 @@
+# app.skorevo.com cevap veriyor mu: sunucunun kendi izlemesi sunucuyla birlikte durursa haber buradan gelir.
+# Basarisiz calismada GitHub deponun sahibine e-posta yollar.
+name: izle
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  izle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for i in 1 2 3 4; do
+            c=$(curl -s -m 20 https://app.skorevo.com/api/saglik || true)
+            if [ "$c" = '{"ok": true}' ]; then echo "calisiyor"; exit 0; fi
+            echo "deneme $i: cevap yok"; sleep 40
+          done
+          echo "::error::app.skorevo.com 3 dakikadir cevap vermiyor"; exit 1
