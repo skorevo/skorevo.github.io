@@ -22,12 +22,12 @@ out); in the app installed from an app store, a session key kept in the app's se
 your account. When a Sign in with Google or Sign in with Apple button is shown on the sign-in screen, it is loaded from that company's servers; as
 with any internet request, your device's IP address and browser information are technically transmitted to that company, and Google may place its
 own cookie on your device. Your prediction queries (which match, when) are linked to your account and kept for 40 days to count your
-query allowance and to show you again the predictions you have queried. Your vote in a match's “Who will win?” poll (the match, your choice
-and the time of the vote) is linked to your account so that each account can cast one vote per match and the overall percentages can be
+query allowance and to show you again the predictions you have queried. Accounts opened with the same mailbox are matched by an irreversible hash of the address and counted as one person; for free queries, an irreversible hash of your device key (see below) is also kept for at most 2 days. Your vote in a match's “Who will win?” poll (the match, your choice
+and the time of the vote) is linked to your account so that each person can cast one vote per match (accounts opened with the same mailbox count as one person) and the overall percentages can be
 calculated; other users only see the overall percentages. When you delete your account, a deletion record without personal data (date and sign-in method) is kept for
 3 years.</p>
 <h2>Device key</h2>
-<p>For the live chat the App generates a random key on your device. The key is sent with chat requests and
+<p>For the live chat and for Radar queries the App generates a random key on your device. The key is sent with chat requests and
 (if it has been generated) with sign-in, sign-out, password change, account deletion and Radar requests; the server stores only an irreversible
 hash of it (in the chat, together with your messages). The hash is used so you can delete your own messages, so that rate limits and blocks can be
 applied, so that other users can hide your messages on their own devices (for this, a pseudonymous identifier derived from the hash is sent with
